@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gavin Cao 的中文 Vibe Coding 入门课。跟着 6 节课，用 AI 做一个待办网页，并发布到 GitHub Pages。">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Vibe Coding 从零开始 · Gavin Cao</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="bar">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+      <nav aria-label="主导航">
+        <a href="#course">课程</a>
+        <a href="#field-notes">实战笔记</a>
+        <a class="repo" href="https://github.com/hangingter/vibe-coding-guide">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Gavin Cao 的零基础课程</p>
+          <h1>和 AI 一起，<br>做出你的第一个<span class="highlight">网页。</span></h1>
+          <p class="lede">有想法就可以开始。跟着 6 节课，把一句话变成一个能用、能测试、能发给朋友的待办网页。</p>
+          <div class="actions">
+            <a class="button primary" href="#lesson-1">开始第一课</a>
+            <a class="button outline" href="examples/todo.html">打开完整示例</a>
+          </div>
+        </div>
+
+        <div class="workbench" aria-label="可操作的待办网页演示">
+          <div class="browser-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>todo.html</span>
+            <span class="live"><i></i> 可交互预览</span>
+          </div>
+          <div class="preview">
+            <p class="preview-label">跟做项目</p>
+            <h2>我的今日清单</h2>
+            <p>从一件小事开始。</p>
+            <form id="demo-form">
+              <input id="demo-input" aria-label="新的待办事项" placeholder="添加一件待办" maxlength="80" required>
+              <button type="submit" aria-label="添加待办">+</button>
+            </form>
+            <ul id="demo-list">
+              <li><label><input type="checkbox"> 写下我的第一个想法</label></li>
+              <li><label><input type="checkbox" checked> 打开 Vibe Coding 教程</label></li>
+            </ul>
+            <p class="demo-feedback" id="demo-feedback" role="status">试试添加或勾选一项。刷新会重置预览。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="course" aria-labelledby="course-title">
+      <div class="section-head">
+        <div>
+          <h2 id="course-title">从想法到上线</h2>
+          <p>用同一个小项目，练习如何提需求、看结果、改问题和交付。</p>
+        </div>
+        <div class="progress-box" id="progress-box" hidden>
+          <span id="progress-text" aria-live="polite">已完成 0 / 6</span>
+          <progress id="course-progress" aria-label="课程完成进度" value="0" max="6"></progress>
+        </div>
+      </div>
+
+      <div class="roadmap" aria-label="课程目录">
+        <a href="#lesson-1"><span>01</span><strong>说清楚你要做什么</strong><small>把想法缩成一个可验收的任务</small></a>
+        <a href="#lesson-2"><span>02</span><strong>让 AI 做出第一版</strong><small>生成文件并在浏览器里打开</small></a>
+        <a href="#lesson-3"><span>03</span><strong>一次改一件事</strong><small>给出具体反馈并留下存档</small></a>
+        <a href="#lesson-4"><span>04</span><strong>自己验证和排错</strong><small>从刷新后丢数据的例子入手</small></a>
+        <a href="#lesson-5"><span>05</span><strong>发布到 GitHub Pages</strong><small>把电脑里的文件变成网址</small></a>
+        <a href="#lesson-6"><span>06</span><strong>上线后再改一版</strong><small>验证线上版本，学会撤回修改</small></a>
+      </div>
+
+      <div class="lessons">
+        <details class="lesson" id="lesson-1" open>
+          <summary><span class="lesson-num">01</span><h3>说清楚你要做什么</h3></summary>
+          <div class="lesson-body">
+            <p>Vibe Coding 可以从日常语言开始。你负责决定做什么、怎样才算做对，AI 帮你写出代码。把目标缩到一次对话能讲清楚的程度。</p>
+            <p><strong>先自己写三个答案。</strong> 谁会用？要做什么？你怎么知道它成功了？这次的用户是你自己。你要输入一件事、勾选完成、刷新后继续看到它。</p>
+            <figure class="prompt"><figcaption>需求提示词</figcaption><pre>我没有写代码的经验。我想做一个手机上也能用的个人待办网页。
+第一版只要三件事：添加待办、勾选完成、刷新后保留清单。
+请先复述需求，列出我可以在浏览器里验证的三个步骤，再等我确认。</pre></figure>
+            <p><strong>这一课做完时</strong>，你手上有一句项目简介和三条可亲手验证的标准。</p>
+            <label class="completion" hidden><input type="checkbox" data-complete="1"> 标记本课完成</label>
+          </div>
+        </details>
+
+        <details class="lesson" id="lesson-2">
+          <summary><span class="lesson-num">02</span><h3>让 AI 做出第一版</h3></summary>
+          <div class="lesson-body">
+            <ol>
+              <li>建一个独立的 <code>my-first-todo</code> 文件夹。能编辑文件的 AI 助手可以打开这个目录。用普通聊天工具时，把它给出的代码粘贴进纯文本编辑器。</li>
+              <li>把确认过的需求和下面的提示词发给 AI。保存为 <code>index.html</code>，确认文件名结尾是 <code>.html</code>。</li>
+              <li>双击文件在浏览器中打开。输入“给朋友发链接”并添加，再勾选它。可以对照本站的<a href="examples/todo.html">完整示例</a>，也可以<a href="examples/todo.html" download="index.html">下载示例 HTML</a>。</li>
+            </ol>
+            <figure class="prompt"><figcaption>生成提示词</figcaption><pre>请按刚才确认的需求生成单文件 index.html。
+把 HTML、CSS 和 JavaScript 放进同一个文件，使用中文界面，
+用 localStorage 保存待办。整个页面可以直接在浏览器里打开。
+请告诉我怎么保存、打开，以及怎么验证添加和勾选。</pre></figure>
+            <p>HTML 写页面内容，CSS 管外观，JavaScript 管点击后的动作。<code>localStorage</code> 是浏览器里的小储物柜，课程示例用它记住待办。</p>
+            <label class="completion" hidden><input type="checkbox" data-complete="2"> 标记本课完成</label>
+          </div>
+        </details>
+
+        <details class="lesson" id="lesson-3">
+          <summary><span class="lesson-num">03</span><h3>一次改一件事</h3></summary>
+          <div class="lesson-body">
+            <p>先把当前的 <code>index.html</code> 复制一份，存到项目文件夹外。之后只做一个变化：空白输入时给出提示。</p>
+            <figure class="prompt"><figcaption>修改提示词</figcaption><pre>现在连续输入三个空格，再点击添加，会产生一条空白待办。
+请在添加前去掉首尾空格，空白时显示“请输入待办内容”。
+保留原来的页面布局、勾选功能和保存方式。
+请告诉我改了哪里，以及如何用三次操作验证。</pre></figure>
+            <p>用你实际观察到的表现替换示例里的第一句。如果第一版已经会提示，试着只修改提示语。修改后分别提交正常文字、三个空格、前后带空格的文字，再勾选一条并刷新。如果新版本出了问题，你可以用刚才的副本恢复。</p>
+            <label class="completion" hidden><input type="checkbox" data-complete="3"> 标记本课完成</label>
+          </div>
+        </details>
+
+        <details class="lesson" id="lesson-4">
+          <summary><span class="lesson-num">04</span><h3>自己验证和排错</h3></summary>
+          <div class="lesson-body">
+            <p>先重复刚才的操作，再一次只检查一个现象。若页面没有反应，可以在浏览器的开发者工具里打开 Console（控制台），把相关报错和操作步骤一起交给 AI。</p>
+            <figure class="prompt"><figcaption>排错提示词</figcaption><pre>在同一个浏览器里，我添加“买牛奶”，勾选后刷新。
+预期：条目还在，勾选状态还在。实际：刷新后条目消失。
+浏览器和页面地址：[填入你的环境]
+控制台报错：[填写；没有就写无]
+请先检查添加和勾选时有没有写入、打开页面时有没有读回，
+再做最小修复，并列出我应该重新测试的步骤。</pre></figure>
+            <p><strong>上线前亲手试一遍。</strong> 添加、勾选、取消勾选、刷新、提交空白输入、用手机竖屏操作。把密码、密钥和个人数据留在复现材料之外。</p>
+            <label class="completion" hidden><input type="checkbox" data-complete="4"> 标记本课完成</label>
+          </div>
+        </details>
+
+        <details class="lesson" id="lesson-5">
+          <summary><span class="lesson-num">05</span><h3>发布到 GitHub Pages</h3></summary>
+          <div class="lesson-body">
+            <p>GitHub 仓库存放文件和版本记录，GitHub Pages 把其中的静态文件发布成能访问的网址。准备一个 GitHub 账号，给练习单独建一个仓库。</p>
+            <ol>
+              <li>在 GitHub 新建名为 <code>my-first-todo</code> 的公开仓库，并勾选初始化 README。只上传要公开的网页文件。</li>
+              <li>进仓库的 <strong>Code → Add file → Upload files</strong>，上传 <code>index.html</code> 到仓库根目录，点击 <strong>Commit changes</strong> 保存。Commit 是一次有记录的保存。</li>
+              <li>打开 <strong>Settings → Pages</strong>。把 Source 选成 <strong>Deploy from a branch</strong>，选择 <code>main</code> 和 <code>/(root)</code>，然后保存。</li>
+              <li>部署完成后，在 Pages 设置里点 <strong>Visit site</strong>。把这个网址发给朋友，或自己用手机开一次。</li>
+            </ol>
+            <p>如果出现 404，先看 <strong>Actions</strong> 里的部署是否完成，再检查发布分支和目录里有没有拼写正确的 <code>index.html</code>。<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages 官方步骤</a></p>
+            <label class="completion" hidden><input type="checkbox" data-complete="5"> 标记本课完成</label>
+          </div>
+        </details>
+
+        <details class="lesson" id="lesson-6">
+          <summary><span class="lesson-num">06</span><h3>上线后再改一版</h3></summary>
+          <div class="lesson-body">
+            <p>试着让 AI 增加一项小功能：显示剩余待办数量。完成、取消完成、删除和刷新后，数字都要能对上。如果你的版本没有删除按钮，就测试前两种操作和刷新。</p>
+            <ol>
+              <li>先在本地打开改好的文件，添加两项、勾选一项，确认显示剩余一项。</li>
+              <li>把改好的 <code>index.html</code> 上传到原仓库同一路径，写一条能看懂的提交说明，例如“显示剩余待办数量”。</li>
+              <li>等部署成功后打开公开网址，按同样的步骤验证。每台设备和浏览器有自己的待办记录。</li>
+              <li>如果要撤回，到仓库的提交记录找到改动前的版本，把旧版文件重新上传并提交，再验证线上页面。</li>
+            </ol>
+            <p><strong>结课作品</strong>是一条别人能打开的网址，以及一段你能讲清楚的说明：做了什么、怎么验证、如何找回上一版。</p>
+            <label class="completion" hidden><input type="checkbox" data-complete="6"> 标记本课完成</label>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="notes" id="field-notes">
+      <div class="wrap notes-inner">
+        <div>
+          <p class="eyebrow"><span></span> Gavin Cao 的实战笔记</p>
+          <h2>从 Bolt 搬到 Mac，<br>我学会了先列清单。</h2>
+        </div>
+        <div class="notes-copy">
+          <p>做问真八字项目时，我把 Bolt 里的项目迁回 Mac。网页能在本地跑起来之后，我还得核对代码、配置、后端功能和数据。对照导出文件和线上功能时，我发现导出的压缩包少了一个线上函数。</p>
+          <p>这次迁移给了我一个可以用在小项目里的做法：用清单写下项目放在哪里、怎么运行、有什么验收步骤。以后要搬到新电脑，或请别人接手时，就能按清单一项项核对。</p>
+          <figure class="prompt"><figcaption>请 AI 帮你整理交接说明</figcaption><pre>请根据实际文件给我写一份交接说明。
+列出项目入口、怎么运行、怎么发布，以及三个验收步骤。
+遇到你没有验证过的内容，请标为“待验证”。</pre></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Vibe Coding 从零开始 · Gavin Cao</span>
+    <a href="https://github.com/hangingter/vibe-coding-guide">查看网站源码</a>
+  </footer>
+</body>
+</html>
