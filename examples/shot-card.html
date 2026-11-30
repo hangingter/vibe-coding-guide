@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的第一张分镜卡</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { padding: 24px 16px; margin: 0; background: #f7f8f2; color: #20291e; font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(100%, 610px); margin: 16px auto; padding: clamp(16px, 5vw, 32px); background: white; border: 1px solid #cedbbe; border-radius: 14px; }
+    a { color: #385221; }
+    h1 { margin: 12px 0 4px; line-height: 1.3; }
+    p { margin: 0 0 14px; }
+    form { display: grid; gap: 5px; }
+    label { margin-top: 6px; font-weight: 700; }
+    input, select, button { font: inherit; border: 1px solid #869874; border-radius: 6px; padding: 8px 10px; color: #20291e; }
+    button { justify-self: start; margin-top: 10px; background: #d8f675; cursor: pointer; }
+    output { display: block; margin-top: 14px; padding: 10px 12px; border-inline-start: 3px solid #668a29; background: #eff5e2; overflow-wrap: anywhere; }
+    :focus-visible { outline: 3px solid #527600; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="https://hangingter.github.io/vibe-coding-guide/#lesson-2">返回课程</a>
+    <h1>我的第一张分镜卡</h1>
+    <p>确定一个画面，再选镜头和时长。</p>
+    <form id="shot-form" novalidate>
+      <label for="subject">画面主体</label>
+      <input id="subject" maxlength="100" required placeholder="例如：雨中漂流的小纸船">
+      <label for="camera">镜头</label>
+      <select id="camera">
+        <option>特写</option><option>低机位跟拍</option><option>远景</option>
+      </select>
+      <label for="duration">时长</label>
+      <select id="duration">
+        <option>3 秒</option><option>5 秒</option><option>8 秒</option>
+      </select>
+      <button type="submit">生成分镜卡</button>
+    </form>
+    <output id="card" for="subject camera duration" role="status">你的分镜会显示在这里。</output>
+    <noscript><p>请启用 JavaScript 来制作分镜卡。</p></noscript>
+  </main>
+  <script>
+    const form = document.querySelector('#shot-form');
+    const subject = document.querySelector('#subject');
+    const camera = document.querySelector('#camera');
+    const duration = document.querySelector('#duration');
+    const card = document.querySelector('#card');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const title = subject.value.trim();
+      if (!title) {
+        card.textContent = '请先输入画面主体。';
+        subject.focus();
+        return;
+      }
+
+      card.textContent = title + ' · ' + camera.value + ' · ' + duration.value;
+    });
+  </script>
+</body>
+</html>
