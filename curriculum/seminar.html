@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>研讨课 · 论文、推导与设计评审 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html" aria-current="page">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>研讨课 · 论文、推导与设计评审</h1>
+      <p>把每次研讨当作对毕业项目的一次质询。提前写一页备忘：作者解决什么问题，主要假设是什么，证据支持到哪里，你准备怎样在自己的项目验证一个结论。课堂互换备忘，要求对方给出一个反例或失效场景。</p>
+<h2>研讨 A · 从协议到状态不变量</h2>
+<p>课前读 RFC 9110 第 9.2.2 节与第 15.3.3 节。用三条时间线分别画出 POST 成功但回复丢失、Worker 接手后旧 Worker 回来、第三方回调重复。列出每条线的唯一键、可以观察到的事实及需要保留的状态。从应用状态中选一个你声称永远为真的条件，用两种调度顺序尝试推翻。 <a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110</a></p>
+<p><strong>开放题。</strong> 一项逻辑任务有两个供应商作业，其一已经付费而其二成功完成。本地只保留一个最终状态。哪一项保证成立？账单如何对账？写出业务状态、尝试状态和财务记录三个证据。</p>
+<h2>研讨 B · 过载控制与实验设计</h2>
+<p>阅读过载处理章节，区分请求按价值排序、限制请求数和通过廉价结果降级。为视频业务选一个适合拒绝的请求类别。例如同一用户在几秒内反复提交。设计交叉实验：相同到达序列，对比只扩容 Worker 和引入入口限流。提出潜在混杂因素，例如供应商并发限制时间窗和已经重试的流量。 <a href="https://sre.google/sre-book/handling-overload/">Google SRE：Handling Overload</a></p>
+<p><strong>算题。</strong> 稳态完成率 0.4/s，平均端到端 50s，平均执行 10s。用相同边界估计在途量 20、执行中约 4、等待及准备约 16。若系统正经历持续增长的队列，写出为什么时段总量无法用这个稳态等式直接替代。</p>
+<h2>研讨 C · Agent 的收益来自哪里</h2>
+<p>ReAct 论文将外部动作与模型交互结合，实验覆盖问答和交互任务。课堂选其中一项实验，说明它的基线、动作空间和限制。设计应用内的对照：同一个模型和数据集，方案 A 按流程固定调用，只在查询时用规则；方案 B 允许模型挑工具。保持可读取的信息一致，并报告准确率、额外调用数、用户澄清和耗时。 <a href="https://arxiv.org/abs/2210.03629">ReAct 原论文</a></p>
+<p><strong>评审。</strong> 一次视频提交含有不可撤回的成本。哪些环节由模型提议，哪些动作由程序按规则结束？用确认失效、未知供应商状态和工具预算耗尽三个例子回答。</p>
+<h2>研讨 D · 视频质量与效应量</h2>
+<p>VBench 将视频质量拆成多种维度，并与人工偏好比较。选两个与你项目相关的维度，判断哪些容易用人工比较、哪些需要额外工具。为模型可能在一个维度进步、另一个退步写出示例。图表同时显示分数和失败率，不跨不同样本集合宣称因果。 <a href="https://arxiv.org/abs/2311.17982">VBench 原论文</a></p>
+<p><strong>分析题。</strong> 四个配对差值为 +2、0、−1、+1。均值 0.5，胜平负 2/1/1。考虑另一侧包含三次生成失败，改写你的结果报告，使读者能判断为什么总任务成功率可能下滑。不同型号供应商的成本、输入裁剪和生成时长怎么控制？</p>
+<h2>研讨 E · 同行复现与答辩</h2>
+<p>交换毕业项目候选版。同行用干净目录和测试替身复现成功链路，再选择一个作者提前没有演示的故障。复跑后写四段：复跑环境和提交、得到什么、在哪里与文档不一致、一个具体设计建议。作者回应时先修复复现歧义，再讨论设计偏好。最后用一段话说明同行证据改变了哪项主张。</p>
+
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

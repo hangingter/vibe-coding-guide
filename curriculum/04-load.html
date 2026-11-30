@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 04 周 · 并发、背压和容量 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html" aria-current="page">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 04 周 · 并发、背压和容量</h1>
+      <h2>讲义一：服务时间和尾延迟</h2>
+<p>将用户总时间拆成排队、供应商执行与结果发布。平均值会掩盖少数等待很久的用户，记录中位数和 p95。稳定系统内，长期平均在途量 L 等于吞吐率 λ 乘以平均停留时间 W。用同一测量边界定义量。若每秒完成 0.5 个任务，平均在途停留 36 秒，则平均约有 18 个任务在途。若到达持续快于完成，队列会增长，整段过载不能按稳态套用。</p>
+<h2>讲义二：从容量失配出发分服务</h2>
+<p>分开 API 和 Worker 的直接收益是扩缩容独立、服务时间隔离和不同故障边界。独立部署也增加日志关联、接口版本和故障恢复的要求。请求可同步返回接受凭据，生成任务异步。Worker 可以同时等待多个 I/O 请求，CPU 密集步骤另行控制资源。用全局并发、按用户配额、有限队列和重试预算处理过载，说明谁被限流、何时提醒用户和多久恢复。</p>
+<h2>算例：Worker 增一倍推不动供应商</h2>
+<p>每个作业平均占用 Worker 6 秒，4 个 Worker 理想上限是每秒约 0.667 个，即每分钟 40。供应商同时限制每分钟 30 次，则外部额度仍是瓶颈。若每分钟到达 60 条且全部接收，稳定持续负载下队列每分钟至少净增 30 条。退避也会消耗请求额度，实际容量还可能更低。选择两组方案：一组只把 Worker 从 4 加到 8；另一组维持 4 个 Worker 并提前按租户配额拒绝。比较端到端 p95、成功数和拒绝率，避免只展示其中一个指标。</p>
+<p><strong>进阶做法。</strong> 采用一组右偏服务时间，让 5% 请求耗时是普通请求的十倍。比较并发上限和先来先服务队列；报告样本如何变更。若加入请求优先级，检查长期低优先级是否饥饿，并记录每类用户的尾延迟。</p>
+<h2>必做实验 L3 · 6 分</h2>
+<ol>
+<li>先跑<a href="labs.html">实验包</a>的队列基线，预测 1、2、4 个 Worker 下的分位数走向，再实测。写出使用了哪些简化。</li>
+<li>在 L2 系统中注入固定到达速率和一次突发。至少变更一个因子：并发数、队列容量、调度策略或供应商延时分布。</li>
+<li>每个条件运行三次，用相同输入样本比较吞吐、排队 p50/p95、端到端 p95、拒绝率与成本。记录运行时长和观测边界。保留逐任务记录。</li>
+<li>加入一次高延迟和一次模拟限流。对比无重试、固定重试和带预算的退避。解释拥塞时重试为何可能反过来扩大负载。</li>
+</ol>
+<p><strong>评审题。</strong> 给定一分钟可处理 20 项，用户突然提交 100 项。写出服务何时拒绝、何时允许取消以及如何在 UI 报告预计等待。区别队列尚满和某租户耗尽配额。</p>
+<h2>阅读</h2>
+<p><a href="https://sre.google/sre-book/handling-overload/">Google SRE：处理过载</a>。选一种过载保护机制并说明放在 API 还是 Worker。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="03-durable-jobs.html">上一周</a><a href="05-models.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

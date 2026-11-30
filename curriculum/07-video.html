@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 07 周 · 视频生成任务与供应商适配 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html" aria-current="page">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 07 周 · 视频生成任务与供应商适配</h1>
+      <h2>讲义一：分镜到视频的接口</h2>
+<p>用 start(shot, idempotency_key)、inspect(provider_id)、fetch_result(provider_id) 描述最少能力；可选 cancellation 用能力表表示。工作流解释本地状态，适配层才翻译供应商字段。把供应商原始失败和用户可读失败分开。对于不能取消的供应商，将“停止等待”和“供应商已停止生成”作为两种不同结果。</p>
+<p>保存内部任务 ID、供应商任务 ID、适配器和模型版本。轮询按供应商限额调节；回调要验证来源、检测重复和乱序。获取输出后先核对类型与尺寸限制，再发布应用自己的受权限约束的结果引用。前端访问结果所用的 URL 可能过期，应能重新拿到访问凭据。</p>
+<h2>讲义二：从测试替身到真实调用</h2>
+<p>假供应商要可控制延迟和故障，能复现成功、持续运行、失败、限流与回执丢失。至少比较提交成功与本地确认成功之间的间隔。真实供应商先跑短时长、单任务的冒烟验证，记录实际花费、调用结果和限制。默认关闭真实支出，启动时要求明确选择环境。保留假环境用于 CI 与课程同学复现。</p>
+<h2>架构走查：从状态页到对象存储</h2>
+<p>浏览器通常只需任务 ID；服务间需要 attempt ID 和供应商 ID；对象存储需要独立的资源键。分开这些身份意味着可以为一次任务保留多次尝试，还能在不向浏览器暴露供应商密钥的情况下播放。如果输出是大文件，测量是代理流式读写还是短效 URL 更合适。对比访问撤销、出口流量、客户端体验和故障可见性。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>客户端看见</th>
+<th>应保存的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>供应商成功，文件尚未就绪</td>
+<td>仍在准备</td>
+<td>提取重试次数，首次可读时间</td>
+</tr>
+<tr>
+<td>请求超时，外部是否接单未知</td>
+<td>待确认</td>
+<td>操作键、状态查询和处理意见</td>
+</tr>
+<tr>
+<td>外部媒体过期</td>
+<td>可请求刷新</td>
+<td>来源、结果句柄、受控访问期限</td>
+</tr>
+<tr>
+<td>用户主动取消</td>
+<td>取消中或已停止</td>
+<td>本地停止状态与外部确认分开</td>
+</tr>
+</tbody>
+</table>
+<h2>必做实验 L5 · 6 分</h2>
+<ul>
+<li>写一张供应商能力表，说明哪些行为可以共用，哪些需要保留差异。</li>
+<li>实现一个假适配器和一个真实适配器。若实验环境缺少真实账户，先用契约替身交作业；毕业项目验收单独记录真实调用。</li>
+<li>跑完整路径：提出创意、整理分镜、确认、排队、完成、播放，刷新后恢复同一任务。加入重复完成事件、429、永久失败三条路径。</li>
+<li>交脱敏运行记录、可复跑命令、API 契约和一份 ADR，解释如何从一种供应商切换到另一种。</li>
+</ul>
+<h2>讨论</h2>
+<p>供应商回调称任务完成，文件稍后才可读。你要加一个状态、继续重试，还是立即告诉用户失败？把选择写成状态跃迁和用户能看到的时间线。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="06-harness.html">上一周</a><a href="08-isolation.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

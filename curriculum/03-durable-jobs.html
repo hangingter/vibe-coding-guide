@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 03 周 · 异步任务、事务和重放 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html" aria-current="page">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 03 周 · 异步任务、事务和重放</h1>
+      <h2>讲义一：写出你承诺的状态机</h2>
+<p>最小状态是 queued → running → succeeded / failed，允许从排队状态取消。为每次变更记录任务 ID、版本和时间。成功后外部迟到的失败消息不得覆盖结果。用户再次尝试时建立新 attempt，保留原来的失败历史。可用表 <code>jobs</code> 表示业务上的一个生成意图，<code>attempts</code> 表示具体执行。把哪些状态可见、哪些跃迁合法写成表格。</p>
+<h2>讲义二：执行不确定性</h2>
+<p>网络超时只说明本端没有拿到明确结果。供应商可能已接单。如果一直重新提交，就可能产生重复生成和费用。使用用户和幂等键作为数据库唯一约束，相同键且相同输入复用任务，相同键但输入不同返回冲突。向供应商传播稳定操作标识，或保存供应商任务编号并查询。在不支持查询或去重时，将状态标为待核对，留给操作者处理。</p>
+<p>Worker 领取任务时取得有期限的租约。租约过期后另一个 Worker 可接管，而旧 Worker 的迟到写入应靠版本或租约令牌拒绝。数据库写入与发消息跨两个系统时会有间隙。可以从数据库轮询开始；采用消息队列后再为待发事件加事务 outbox。消费者仍需处理重复投递。</p>
+<h2>板书推演：一条租约时间线</h2>
+<p>10 秒时 A 领取任务，租约到 15 秒。A 因暂停而失去执行机会。15 秒时 B 成功接管并拿到不同令牌。16 秒时 A 向数据库报告成功，SQL 更新条件要求令牌仍相同且没过期，因此影响行数为零。17 秒 B 写入成功。至此只证明了数据库接受一个终态写入，供应商可能已经运行过 A 和 B 的作业。要讨论外部副作用，应另列供应商可确认的请求 ID、幂等范围以及未知状态的退出条件。</p>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>本地原子性</th>
+<th>外部观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建业务任务</td>
+<td>用户 + 请求键唯一索引</td>
+<td>未调用供应商</td>
+</tr>
+<tr>
+<td>领取任务</td>
+<td>一次条件更新发出新令牌</td>
+<td>允许开始执行</td>
+</tr>
+<tr>
+<td>向供应商提交</td>
+<td>与本地事务没有共同提交点</td>
+<td>可能已接受而本地未知</td>
+</tr>
+<tr>
+<td>落下最终结果</td>
+<td>状态与令牌同时校验</td>
+<td>需另外验证媒体可读</td>
+</tr>
+</tbody>
+</table>
+<p><strong>推导题。</strong> 解释为什么仅用 <code>status = running</code> 作写入检查会失败。把完成操作和续租操作交错，定义你希望保持的两个不变量，并为每个写一个可重复的测试。</p>
+<h2>必做实验 L2 · 7 分</h2>
+<ol>
+<li>使用 SQLite 或 Postgres 编写持久化任务表，实现原子领取、带令牌的完成与重复提交行为。</li>
+<li>同时启动两个 Worker，用可控时间让某项租约过期。记录接管顺序、状态变更和旧令牌写入被拒绝的证据。</li>
+<li>用假供应商分别在领取后、已接单但回执丢失、保存成功前强制中止 Worker。对每个故障点提交期望和实测。</li>
+<li>重放同一完成事件十次，并发提交同一幂等键十次。说明业务可见结果和副作用的计数如何测量，说明当前模型中无法证明的范围。</li>
+</ol>
+<p><strong>答题。</strong> 假如给每个用户单独分队列，幂等键是否仍须带用户范围？提交你的唯一约束和一个反例。</p>
+<h2>阅读</h2>
+<p><a href="https://pdos.csail.mit.edu/6.824/schedule.html">MIT 6.5840 课程表中的分布式事务与一致性阅读</a>。任选其中一项，找出你的系统在哪一步会观察到并发写入。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="02-http-contract.html">上一周</a><a href="04-load.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

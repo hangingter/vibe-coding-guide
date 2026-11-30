@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 06 周 · 工具调用、MCP 与 Agent Harness · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html" aria-current="page">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 06 周 · 工具调用、MCP 与 Agent Harness</h1>
+      <h2>讲义一：把一次调用分成三次决定</h2>
+<p>应用先提供可用工具及参数结构。模型提出一次调用请求。Harness 再检查工具名、参数和当前用户权限，执行后把结构化结果反馈给模型，最后记录回答和实际工具动作。一次会话可经过多轮，因此要定义步数、时间、重试和预算上限。默认把未知工具、校验失败和超出预算当作可观察事件。</p>
+<p>第一版使用应用内 get_shot。第二版把相同的只读查询放进本地 MCP 服务：Host 持有一个 MCP Client，由 Client 发现工具和调用 Server。为两种接法运行同一组行为测试。工具返回的自由文本是外部数据，不能改变 Harness 已确定的权限和预算。</p>
+<h2>讲义二：何时可以使用工作流</h2>
+<p>固定路径可以由普通程序组织。让模型自由选择工具会增加灵活性，同时增加可复现性和延迟成本。分镜查询可用确定的规则路由作基线；让 Agent 处理需要澄清和多次查阅的请求时，再评估自选工具是否改善任务结果。对付费 submit_video 先明确展示参数和成本，用户确认必须与实际提交的一组参数绑定。</p>
+<h2>状态表：读工具与付费工具</h2>
+<table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>收到事件</th>
+<th>允许的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常对话</td>
+<td>模型提议 get_shot</td>
+<td>校验调用、执行只读查询、给模型工具结果</td>
+</tr>
+<tr>
+<td>等待确认</td>
+<td>用户确认生成参数</td>
+<td>绑定用户、有效期与参数摘要，随后提交</td>
+</tr>
+<tr>
+<td>等待确认</td>
+<td>模型或用户更改参数</td>
+<td>使旧确认失效，重新显示参数和费用</td>
+</tr>
+<tr>
+<td>已提交</td>
+<td>重复收到确认</td>
+<td>找到原任务并返回，不发第二个付费调用</td>
+</tr>
+<tr>
+<td>工具超时</td>
+<td>本轮预算还有余量</td>
+<td>对可安全重试的查询重试一次，保留记录</td>
+</tr>
+</tbody>
+</table>
+<p><strong>进阶设计评审。</strong> 比较由 Harness 维护会话状态和由供应商维护会话状态。讨论日志复验、模型切换和用户删除对两种设计的影响。为工具调用日志设计最少字段，注明哪些字段不应包含自由文本。</p>
+<h2>必做实验 L4b</h2>
+<ol>
+<li>实现只读 get_shot(id) 和一个小 Chatbot。为每次请求记录选用的工具、参数验证结果、调用时长和是否停止。</li>
+<li>新增 MCP 适配并运行行为对照。覆盖普通问候、正确 ID、不存在 ID、无权限 ID、工具超时和工具数据中夹带指令六种条件。</li>
+<li>换一个不同的输入，让系统达到工具步数上限，确认它返回清楚的说明且没有额外调用。</li>
+<li>提交可重演的调用轨迹。对比规则基线和工具选择方案的错误数与成本。</li>
+</ol>
+<h2>设计评审与阅读</h2>
+<p>评审：如果工具成功而模型误述了结果，从哪一层开始定位？分别给日志、测试和产品反馈设计证据。<a href="https://py.sdk.modelcontextprotocol.io/get-started/first-steps/">MCP 官方入门</a>用于通读 Host、Client、Server 与工具暴露的关系。本周提交<a href="capstone.html">项目提案</a>。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="05-models.html">上一周</a><a href="07-video.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

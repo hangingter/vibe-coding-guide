@@ -16,8 +16,8 @@
     <div class="wrap header-inner">
       <a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
       <nav aria-label="主导航">
-        <a href="#course">课程</a>
-        <a href="#lesson-5">视频实战</a>
+        <a href="curriculum/00-syllabus.html">课程大纲</a>
+        <a href="curriculum/capstone.html">毕业项目</a>
         <a class="repo" href="https://github.com/hangingter/vibe-coding-guide">GitHub</a>
       </nav>
     </div>
@@ -28,10 +28,10 @@
         <div class="hero-copy">
           <p class="eyebrow"><span></span> Gavin Cao 的中文跟做课</p>
           <h1>从第一个网页，<br>到<span class="highlight">视频 Agent。</span></h1>
-          <p class="lede">从零做一款有自己界面的视频生成工具。你会先发布一个分镜网页，再学会处理后台任务、接入 AI 工具，把一句创意变成能预览的视频。</p>
+          <p class="lede">先发布分镜网页，再构建能处理失败、接入真实模型、可以验证和部署的视频生成系统。12 周讲义、必做实验和毕业答辩。</p>
           <div class="actions">
-            <a class="button primary" href="#lesson-1">从漫画开始</a>
-            <a class="button outline" href="examples/shot-card.html">打开分镜练习</a>
+            <a class="button primary" href="curriculum/00-syllabus.html">查看 12 周课程大纲</a>
+            <a class="button outline" href="#lesson-1">从入门漫画开始</a>
           </div>
         </div>
         <div class="workbench">
@@ -54,9 +54,20 @@
       </div>
     </section>
 
+    <section class="wrap semester" id="semester" aria-labelledby="semester-title">
+      <div class="section-head">
+        <div><h2 id="semester-title">12 周学习与考核</h2><p>按周阅读讲义、完成实验，最后用可复现的证据答辩。</p></div>
+      </div>
+      <div class="roadmap" aria-label="学期课程资源">
+        <a href="curriculum/00-syllabus.html"><span>讲义与考核</span><strong>学期大纲</strong><small>12 周阅读、练习和 100 分评估</small></a>
+        <a href="curriculum/labs.html"><span>代码与数据</span><strong>实验包</strong><small>租约恢复、负载模拟、成对评估</small></a>
+        <a href="curriculum/capstone.html"><span>里程碑与答辩</span><strong>毕业项目</strong><small>从假供应商基线到真实视频链路</small></a>
+      </div>
+    </section>
+
     <section class="section wrap" id="course" aria-labelledby="course-title">
       <div class="section-head">
-        <div><h2 id="course-title">课程路线</h2><p>第 1–5 章完成视频 Agent。第 6–7 章把能力延伸到硬件和移动端。</p></div>
+        <div><h2 id="course-title">七个模块速览</h2><p>从概念和交互演示入门，再转入对应周次的正式讲义与作业。</p></div>
         <div class="progress-box" id="progress-box" hidden>
           <span id="progress-text" aria-live="polite">已完成 0 / 7</span>
           <progress id="course-progress" aria-label="课程完成进度" value="0" max="7"></progress>
@@ -85,6 +96,7 @@
               <figure class="comic"><div class="comic-art panel-4" aria-hidden="true"></div><figcaption><strong>浏览器与托管 · 试映与公开放映</strong><p>你先在自己的电脑上看，托管服务再把网页放到一个可公开访问的网址。</p></figcaption></figure>
             </div>
             <p><strong>动手准备。</strong> 建一个空项目文件夹，用 Codex 打开，然后登录 GitHub 并确认浏览器能访问它。用自己的话复述一遍：谁改文件，谁记版本，谁把网页放到公开网址？</p>
+            <p><a href="curriculum/01-local-to-web.html">第 1 周 · 从电脑到用户的正式讲义与作业</a></p>
             <label class="completion" hidden><input type="checkbox" data-complete="1"> 标记本章完成</label>
           </div>
         </details>
@@ -105,6 +117,7 @@
               <li>改一句标题，再提交、部署。打开公开网址确认看到新版本。若遇到 404，查看 Actions 的部署结果，并核对发布目录中的入口文件。</li>
             </ol>
             <p><a href="examples/shot-card.html" download="index.html">下载单文件练习</a> · <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages 官方步骤</a></p>
+            <p><a href="curriculum/02-http-contract.html">第 2 周 · 接口契约的正式讲义与作业</a></p>
             <label class="completion" hidden><input type="checkbox" data-complete="2"> 标记本章完成</label>
           </div>
         </details>
@@ -132,6 +145,7 @@
 查询能看到 queued / running / succeeded / failed，
 最多同时运行两个任务。加入重复提交、失败和重启恢复的验收步骤。</pre></figure>
             <p><strong>验收。</strong> 连续提交三个任务，第三个先排队；主动制造一次失败；让服务重启后仍能查到已持久化的状态。请 AI 逐步实现，每次改动后由你重新跑验收。</p>
+            <p><a href="curriculum/04-load.html">第 4 周 · 并发与背压的正式讲义与作业</a></p>
             <label class="completion" hidden><input type="checkbox" data-complete="3"> 标记本章完成</label>
           </div>
         </details>
@@ -162,6 +176,7 @@
 再通过本地 MCP 服务暴露同一个工具。找不到分镜时明确告诉用户。</pre></figure>
             <p><strong>验收。</strong> 分别提普通问题、查询存在的分镜、查询不存在的 ID。对照工具日志，确认工具只在需要时被调用，答案对应实际工具返回。</p>
             <p><a href="https://py.sdk.modelcontextprotocol.io/get-started/first-steps/">MCP 官方入门</a></p>
+            <p><a href="curriculum/06-harness.html">第 6 周 · MCP 与 Harness的正式讲义与作业</a></p>
             <label class="completion" hidden><input type="checkbox" data-complete="4"> 标记本章完成</label>
           </div>
         </details>
@@ -182,6 +197,7 @@
 每完成一步都给我一个能亲手做的验收步骤。</pre></figure>
             <p><strong>约定三个接口。</strong> <code>POST /jobs</code> 接受创意和请求标识，返回任务 ID；<code>GET /jobs/{id}</code> 返回状态、失败原因或播放地址；<code>POST /jobs/{id}/retry</code> 为失败任务创建一次新的尝试。页面只显示属于当前用户的任务。</p>
             <p><strong>上线验收。</strong> 从公开地址发起一次真实任务，刷新后还能继续跟踪，成功后能播放；再验证一次供应商失败和一次重复提交，检查日志、任务归属和计费记录。</p>
+            <p><a href="curriculum/07-video.html">第 7 周 · 视频生成的正式讲义与作业</a></p>
             <label class="completion" hidden><input type="checkbox" data-complete="5"> 标记本章完成</label>
           </div>
         </details>
@@ -196,6 +212,7 @@
               <li>把模型调用放在服务端。给设备配置只可请求玩具接口的凭证。验证断网重连、重复按键和超时时的反馈。</li>
             </ol>
             <p><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html">Espressif 官方上手指南</a></p>
+            <p><a href="curriculum/11-clients.html">第 11 周 · 端侧的正式讲义与作业</a></p>
             <label class="completion" hidden><input type="checkbox" data-complete="6"> 标记本章完成</label>
           </div>
         </details>
@@ -207,6 +224,7 @@
             <p><strong>安卓。</strong> 用 Android Studio 起一个只有输入、任务状态和播放区的页面，先连测试 API。验证切到后台再回到应用时，能用任务 ID 找回状态。</p>
             <p><strong>微信小程序。</strong> 用微信开发者工具建立三个对应页面，配置业务需要的 HTTPS 服务器域名，用真机测试授权、提交、查询和播放。按拟发布账号的要求完成配置和提审。</p>
             <p><strong>共用一套接口。</strong> 两端提交创意与查询任务时使用第 5 章的 API。任务归属由服务端校验，生成供应商凭证放在服务端。测试慢网、重复点击与错误状态。</p>
+            <p><a href="curriculum/11-clients.html">第 11 周 · 三端接口的正式讲义与作业</a></p>
             <label class="completion" hidden><input type="checkbox" data-complete="7"> 标记本章完成</label>
           </div>
         </details>

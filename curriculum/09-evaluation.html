@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 09 周 · 视频评估与实证 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html" aria-current="page">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 09 周 · 视频评估与实证</h1>
+      <h2>讲义一：评估问题先于指标</h2>
+<p>将研究问题收敛为一个可否证假设。例如同一批 5 秒提示词中，结构化分镜比直接提示更常匹配要求的运镜，并且每条成功视频的平均成本增幅不超过 25%。固定输入、时长、画幅、供应商版本和比较窗口，保持只有一个主变量。把实际中无法固定的随机种子或供应商行为记入限制。</p>
+<p>为每种质量维度给出评分示例：指令跟随 0–2、主体一致性 0–2、时间连续性 0–2。同时记录失败率、延迟和每条可用视频成本，把失败与重试支出算在分母同一批任务中。样本成对比较。盲评随机交换 A/B 顺序，保留打平，并写明谁评分、如何分歧处理和哪些样本排除。</p>
+<h2>讲义二：怎么读不确定性</h2>
+<p>从相同提示词的 A/B 分数取成对差值。可对提示词层面做有放回重采样，报告差值均值和区间。若多个模型输出归属同一提示，按提示分组，避免把相关输出当许多独立样本。区间很宽时保留不确定性。假评估数据可以检验代码，但无法证明视频质量提升。</p>
+<h2>算例：把失败成本带回结果</h2>
+<p>两个方案各提交 12 个任务。A 有 10 条可用视频，花 6 元；B 有 8 条可用视频，花 8 元。每条可用视频成本分别为 0.6 和 1 元，即使 B 的成功样本观感更好，仍须报告它的失败率与成本。不要直接对 10 个 A 成功样本和 8 个 B 成功样本打平均后声称有效果，先保留所有任务的失败标记，再对两侧都可评分的同提示词做配对分析。</p>
+<p><strong>开放问题。</strong> 两位评审对「主体一致性」经常不同意。先选 4 个分歧最大的样本，记录他们引用的具体时刻和规则，再预先修订评分说明并用新数据检验。禁止用最终结果来倒推评估规则。</p>
+<h2>必做实验 L6 · 6 分</h2>
+<ol>
+<li>冻结评分表和目标，先运行<a href="labs.html">实验包</a>中的配对分析。用全相等和一侧多一个样本等条件验证分析输入。</li>
+<li>用至少 12 条固定提示词做 A/B，两段视频对应同一个提示。盲评至少 8 对，报告哪些样本因成本或失败没有进入人工评分。</li>
+<li>提交逐条匿名评分、失败与支出记录、分析脚本、图表和不超过 800 字的结论。必须有一个与预期不符的样本和后续验证计划。</li>
+<li>用不同成本上限再解释一次结论。明确报告中的假数据、真实数据与推断。</li>
+</ol>
+<h2>阅读</h2>
+<p><a href="https://arxiv.org/abs/2311.17982">VBench 论文</a>用于比较时序一致性与文本对齐等维度；先用人工盲评建立小规模基线。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="08-isolation.html">上一周</a><a href="10-production.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

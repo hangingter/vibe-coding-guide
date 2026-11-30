@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 11 周 · ESP32、安卓与微信小程序 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html" aria-current="page">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 11 周 · ESP32、安卓与微信小程序</h1>
+      <h2>讲义一：断连与恢复属于协议</h2>
+<p>三个端共享任务 API，保存在用户设备上的任务 ID 用于续查。每个端都可能重启或失去网络。区分离线、提交结果未知、查询超时、任务明确失败和结果已过期。定义操作反馈和退避，避免每次网络恢复都重发付费任务。用户身份和配额继续由服务端检查。</p>
+<h2>讲义二：三个端各自的约束</h2>
+<ul>
+<li><strong>ESP32。</strong> 首次通电从按键和显示开始，先测按下到反馈的时间。将 Wi-Fi 连接、请求、显示状态写成状态机。给设备发短权限凭据，测试断连、重启和按键抖动。设备请求 AI 创意或查询任务，不需要在设备上运行大模型。</li>
+<li><strong>Android。</strong> 明确前台与后台的界面生命周期，保存任务标识与必要的恢复数据。在切到后台、进程被系统回收、返回时复测。上传与播放使用当前会话的结果权限。</li>
+<li><strong>微信小程序。</strong> 在开发者工具和真机测试网络、授权和媒体播放。固定 HTTPS API 配置，记录调试和发布环境差异。保持错误信息和网页端一致。</li>
+</ul>
+<h2>动手与验收</h2>
+<p>三端各画一张状态图，任选一端做可运行实验。ESP32 可选择按键请求并显示一句 AI 文本；安卓或小程序可选择提交与预览分镜。必须记录一次恢复后的成功查询、一次账号切换，以及一次重复点击是否创建第二个任务。给另外两端写接口适配说明，区分模拟器、真机和发布计划的实际验证状态。</p>
+<h2>阅读</h2>
+<p><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html">ESP-IDF 入门</a> · <a href="https://developer.android.com/topic/architecture">Android 应用架构指南</a> · <a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html">微信小程序网络文档</a>。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="10-production.html">上一周</a><a href="12-defense.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

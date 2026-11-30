@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 05 周 · 从创意文本到可评估的分镜 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html" aria-current="page">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 05 周 · 从创意文本到可评估的分镜</h1>
+      <h2>讲义一：LLM 的输入、输出和约束</h2>
+<p>语言模型把文本表示为 token，并逐步预测下一 token 的分布。相同输入可以产生不同答案；采样参数、模型版本和上下文都应进入运行记录。Transformer 的注意力为上下文中的不同位置分配权重，因此示例和约束的排列可能影响输出。模型能生成文字分镜，视频供应商接收分镜或提示词并输出视频。两者的失败应分开记录。</p>
+<p>给分镜设定结构：主体、动作、镜头、画幅、秒数。结构化输出能约束字段形式。应用仍需检查语义，例如请求 5 秒，分镜分段总长却是 8 秒。校验失败后可要求修正一次，仍失败则返回用户编辑，记录原始失败分类供后续分析。</p>
+<h2>讲义二：建立可审计的基线</h2>
+<p>先写规则基线：模板补全缺省镜头和时长，对冲突时长提示用户。LLM 方案一定要与这个廉价方法对照。准备覆盖短句、复杂动作、镜头冲突、缺字段和多语言的输入。把开发集用于设计，把留出集封存到验收。指标包括结构通过率、约束遵从率、人工修改率、延迟和成本。</p>
+<h2>工作示例：同一创意的两种解法</h2>
+<p>输入是「五秒竖屏，纸船从左漂到右，开头给一个广角，结尾特写」。规则基线可把广角分配 3 秒、特写 2 秒。模型可能生成更丰富的动作，同时把两个镜头都设为 5 秒。让 Schema 校验类型、必填字段和枚举，用应用层校验镜头数、顺序与总时长。最后人工判断是否真的从左到右、是否保留纸船。三类证据应分开打分。</p>
+<p><strong>设计题。</strong> 把一次模型失败归因于请求表示、模型选择、约束校验、工具回复四层之一。给每层各写一个会被上一层漏掉的例子，并设计一对公平比较的条件。</p>
+<h2>必做实验 L4a · 与 L4b 合计 6 分</h2>
+<ul>
+<li>编写规则基线和模型实现，统一输入和输出结构。固定模型版本、采样设置与一次实验的超时时间。</li>
+<li>收集至少 24 条无敏感信息的输入。每类至少 3 条。至少 8 条保留作最终验收。</li>
+<li>写确定性校验器，覆盖未知镜头、非整数时长、重复分镜 ID 和分段时长冲突。对失败记录类别与原始运行 ID。</li>
+<li>提交分桶的结果表。逐个分析三条失败并联系输入、校验规则或模型。给出一个小样本无法回答的问题。</li>
+</ul>
+<h2>讨论与阅读</h2>
+<p>一个方案的语法通过率从 92% 到 100%，用户修改率却上升。构造可能的例子，说明下一次实验应收集哪些证据。<a href="https://cs336.stanford.edu/">Stanford CS336</a> 的模型基础与评估材料可作为延伸阅读。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="04-load.html">上一周</a><a href="06-harness.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

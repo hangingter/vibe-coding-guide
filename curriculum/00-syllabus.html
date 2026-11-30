@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>课程大纲 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html" aria-current="page">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>课程大纲</h1>
+      <p>这是一门以视频生成 Agent 为主项目的 12 周工程课。你会从一个独立仓库起步，最终提交一个可复现、可测量、能解释故障和取舍的系统。建议每周安排 9–12 小时，零基础读者另留时间完成预科。每个阶段都用同一条创意贯穿：让纸船在雨后的街道漂流，用低机位拍成一段短片。</p>
+<h2>预科诊断</h2>
+<p>在看代码前，先用<a href="../index.html#lesson-1">工具漫画</a>认清五个位置：本地文件、开发助手、版本库、浏览器和托管。接着在一个独立项目里完成 L0：改一句标题，用 Git 提交，用 localhost 打开，再从手机打开公共地址。能说明五个位置各自出了问题会看到什么，即可进入核心课。第一次接触终端时，让 Codex 解释每条命令的工作目录、输入和预期输出。</p>
+<h2>学期安排</h2>
+<table>
+<thead>
+<tr>
+<th>周次</th>
+<th>主问题</th>
+<th>交付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-local-to-web.html">01</a></td>
+<td>一个文件如何成为公开网站？</td>
+<td>L0 部署记录和可复现 README</td>
+</tr>
+<tr>
+<td><a href="02-http-contract.html">02</a></td>
+<td>浏览器和 API 如何约定行为？</td>
+<td>L1 HTTP 契约和接口测试</td>
+</tr>
+<tr>
+<td><a href="03-durable-jobs.html">03</a></td>
+<td>一次长任务如何跨越进程重启？</td>
+<td>L2 状态机、持久化和重放测试</td>
+</tr>
+<tr>
+<td><a href="04-load.html">04</a></td>
+<td>并发何时有用？过载时谁等待？</td>
+<td>L3 负载报告</td>
+</tr>
+<tr>
+<td><a href="05-models.html">05</a></td>
+<td>模型为什么会给出不同且不一定有效的输出？</td>
+<td>L4a 结构化分镜与基础评估集</td>
+</tr>
+<tr>
+<td><a href="06-harness.html">06</a></td>
+<td>谁批准、执行并记录模型提出的动作？</td>
+<td>L4b Chatbot、MCP 调用记录和项目提案</td>
+</tr>
+<tr>
+<td><a href="07-video.html">07</a></td>
+<td>如何让两个不同供应商服从同一份工作流契约？</td>
+<td>L5 适配层、假供应商和基线演示</td>
+</tr>
+<tr>
+<td><a href="08-isolation.html">08</a></td>
+<td>如何约束文件、工具和供应商的权限？</td>
+<td>威胁模型和隔离验收</td>
+</tr>
+<tr>
+<td><a href="09-evaluation.html">09</a></td>
+<td>如何判定视频方案 B 优于 A？</td>
+<td>L6 盲评、成本与不确定性报告</td>
+</tr>
+<tr>
+<td><a href="10-production.html">10</a></td>
+<td>如何上线、观察、回滚并恢复？</td>
+<td>预生产演练和候选版</td>
+</tr>
+<tr>
+<td><a href="11-clients.html">11</a></td>
+<td>如何为 ESP32、Android 和微信提供同一套任务 API？</td>
+<td>一种端侧实现和三端设计对照</td>
+</tr>
+<tr>
+<td><a href="12-defense.html">12</a></td>
+<td>别人能否复现、质疑和改进你的结论？</td>
+<td>毕业项目、书面报告和答辩</td>
+</tr>
+</tbody>
+</table>
+<h2>考核</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>权重</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0–L6</td>
+<td>40%</td>
+<td>L0 4，L1 5，L2 7，L3 6，L4a+b 6，L5 6，L6 6</td>
+</tr>
+<tr>
+<td>开卷设计评审</td>
+<td>15%</td>
+<td>状态机与恢复 6，容量推导 5，工具权限 4</td>
+</tr>
+<tr>
+<td>毕业项目</td>
+<td>40%</td>
+<td>可复现交付、实证、可靠性和设计论证，详见<a href="capstone.html">项目说明</a></td>
+</tr>
+<tr>
+<td>同行复现</td>
+<td>5%</td>
+<td>复现记录 3，具体反馈 2</td>
+</tr>
+</tbody>
+</table>
+<p>每份实验按该实验分值折算。实验内部评分采用正确性 40%、故障与边界 25%、复现 25%、说明 10%。仅提交截图无法取得复现分。可用测试替身完成日常实验。供应商真实调用只在项目验证阶段做，明确标注使用环境与验证记录。</p>
+<h2>如何使用 Codex</h2>
+<p>提交前应能回答三件事：系统保证什么、怎样观察它失效、下一步如何修复。每周交一份精简的 AI 使用记录，包含原始任务、关键提示词、建议中被你拒绝的一处设计、代码改动与测试证据。评审时会现场改变一个假设，要求你预测系统行为并验证。</p>
+<h2>参考课程与阅读方法</h2>
+<p><a href="https://cs336.stanford.edu/">Stanford CS336</a> 提供从基础到规模化和评估的实现训练范例；<a href="https://stanford-cs329s.github.io/syllabus.html">Stanford CS329S</a> 提供部署、监控和系统项目的课程参考；<a href="https://pdos.csail.mit.edu/6.824/schedule.html">MIT 6.5840</a> 提供论文阅读与故障实验结合的范例。这套中文课程围绕独立的视频 Agent 项目编写。</p>
+<p>阅读论文时先写清假设、机制、证据和失效条件各一句，再说明哪些假设适用于你的项目。正式讨论题和课前准备见<a href="seminar.html">研讨与论文</a>。</p>
+
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

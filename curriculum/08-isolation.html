@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 08 周 · 身份、工具边界与隔离 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html" aria-current="page">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 08 周 · 身份、工具边界与隔离</h1>
+      <h2>讲义一：画出信任边界</h2>
+<p>画出用户浏览器、API、Worker、模型、视频供应商和结果存储。标出每条边上传的内容、身份、制品和日志。资产包括密钥、视频文件、用户输入、任务元数据、额度和模型工具权限。挑出三条最实际的故障路径，写出影响范围、预防措施、发现方式与恢复动作。</p>
+<p>浏览器提交、上传内容、LLM 输出和外部工具回复都需校验。常用策略是每个任务只授予执行所需的工具和文件，API 校验任务归属，Worker 临时访问自己的输入输出，供应商密钥留在服务端。媒体处理作为独立低权限进程执行，设置独立工作目录、超时、内存、输出大小和网络边界。用空网路的假任务验证哪些功能仍能工作。</p>
+<h2>讲义二：把风险变成可验证不变量</h2>
+<ol>
+<li>用户 A 不能读取用户 B 的任务，API 层有明确的授权判断。</li>
+<li>生成步骤获得最少文件和网络权限，退出后能清理临时资料。</li>
+<li>每个付费调用关联一次确认、一次允许的预算和可追踪的任务记录。</li>
+<li>日志保留审计信息，避免持久记录密钥或无关的用户素材。</li>
+</ol>
+<h2>必做研讨</h2>
+<p>用本地测试数据实现权限矩阵。安排任务归属、超时清理、尺寸上限、拒绝未确认付费动作、日志脱敏五项测试。为无法自动验证的假设注明依据和负责人。提交一页威胁模型、边界图、运行结果和残留风险。课上交换设计，从最容易误配的一处开始审查。</p>
+<h2>阅读</h2>
+<p><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS</a>用于选择身份、访问控制和日志条款。解释其中一条如何落到本项目的具体测试。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="07-video.html">上一周</a><a href="09-evaluation.html">下一周</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

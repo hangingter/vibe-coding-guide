@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>第 12 周 · 复现、答辩与技术写作 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html" aria-current="page">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>第 12 周 · 复现、答辩与技术写作</h1>
+      <h2>讲义一：结论依赖什么证据</h2>
+<p>报告从问题和主张开始。每条主张有可复现的命令、输入、输出和解释。架构图用来讲边界；时序图用来讲失败与恢复；评估图用来讲数据。基线要说明足够强的理由。使用没有参与开发的输入验证泛化，公开说明预算和样本不足可能怎样改变结论。</p>
+<h2>讲义二：如何让别人接得住</h2>
+<p>冻结提交和实验配置，列出可运行环境依赖。默认用假供应商，让复验者不必创建付费账户。保留真实调用的脱敏记录和复跑方法。为同学提供两条一次性的任务：在新环境跑通演示，再改变一个参数或注入一次故障看能否得到手册给出的结果。记录遇到的第一处歧义和修复。</p>
+<h2>结课答辩</h2>
+<ul>
+<li>介绍问题、用户和系统边界，用三分钟走一条成功链路。</li>
+<li>现场重放至少一种故障，说明故障发生的时刻、恢复信号和不可保证的情况。</li>
+<li>展示 A/B 数据与成本，用一分钟解释一个反常样本和下一次实验。</li>
+<li>从评审题抽一个现场修改的条件，先预测再运行。例如 Worker 数量减半，或供应商回执丢失。</li>
+<li>提交<a href="capstone.html">毕业项目</a>全部材料和一份同行复现报告。</li>
+</ul>
+<h2>评分提示</h2>
+<p>研究生强度来自对未知量和失败作出明确论证。演示画面流畅只覆盖成功路径。设计决策能否被复验、能否在假设改变时修正，以及对局限的分析，才是答辩重点。</p>
+<nav class="week-links" aria-label="相邻课程"><a href="11-clients.html">上一周</a><a href="capstone.html">毕业项目</a></nav>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

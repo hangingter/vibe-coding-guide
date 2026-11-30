@@ -1,25 +1,28 @@
 # Vibe Coding 从零开始
 
-Gavin Cao 的中文跟做课。从开发工具和网页上线学起，逐步设计和实现视频生成 Agent，再扩展到 ESP32、安卓与微信小程序。
+Gavin Cao 的中文视频 Agent 系统工程课程。12 周正式讲义与实验，另有七模块导览和零基础漫画。
 
-[打开课程](https://hangingter.github.io/vibe-coding-guide/) · [分镜卡练习](https://hangingter.github.io/vibe-coding-guide/examples/shot-card.html)
+[课程首页](https://hangingter.github.io/vibe-coding-guide/) · [课程大纲](https://hangingter.github.io/vibe-coding-guide/curriculum/00-syllabus.html) · [实验包](https://hangingter.github.io/vibe-coding-guide/curriculum/labs.html) · [毕业项目](https://hangingter.github.io/vibe-coding-guide/curriculum/capstone.html)
 
-## 本地预览
+## 本地使用
 
-教程网站使用原生 HTML、CSS 和 JavaScript。进入项目目录后运行：
+网站直接发布静态 HTML，无需构建工具即可预览。
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 [本地预览](http://127.0.0.1:8000/)。
+在浏览器打开 [本地预览](http://127.0.0.1:8000/)。`index.html` 是课程导览，`curriculum/` 保存课程源稿与生成的 HTML，`labs/` 保存本地实验基线。
 
-- `index.html` 包含七章课程。
-- `assets/` 包含漫画、样式、进度和队列演示。
-- `examples/shot-card.html` 是第二章的单文件练习，可下载并另存为 `index.html`。
+## 更新课程与实验
 
-课程进度保存在当前浏览器。第三章的队列演示在浏览器中模拟运行。第五章讲解实际视频生成服务的实现和部署流程。
+修改 Markdown 或 Python 基线后，重新生成 HTML 与实验 ZIP，再将源文件和生成物一起提交。
 
-## 发布
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r tools/requirements-course.txt
+.venv/bin/python tools/build_course.py
+(cd labs && python3 -B -m unittest -v)
+```
 
-GitHub Pages 从 `main` 分支根目录发布。推送后可在 Actions 查看部署状态。[GitHub Pages 官方文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+GitHub Pages 从 `main` 分支根目录发布。推送后可在 Actions 查看部署状态。
