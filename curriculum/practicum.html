@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>实训工程 · 雨巷片场 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="labs.html">实验包</a>
+<a href="practicum.html" aria-current="page">实训工程</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>实训工程 · 雨巷片场</h1>
+      <p><a href="rainlane-practicum.zip">下载雨巷片场参考工程</a> · <a href="../practicum/web/index.html">打开第 1 周静态分镜工作台</a></p>
+<p>用独立仓库完成同一个视频 Agent 的训练。参考工程的关键链路可以在本地独立复跑。它将用户界面、契约、任务状态、资金动作、生成服务的行为和责任联系起来。每个周次的实训手册说明学员下一步如何把已经观察到的行为升级到真实环境。</p>
+<h2>十分钟建立一次真实 HTTP、队列与媒体证据</h2>
+<p>要求 Python 3.9+ 和 SQLite 3.35+。解压后在同一项目目录分别打开两个终端：</p>
+<pre><code class="language-bash">python3 -m backend serve --db /tmp/rainlane-practicum.db --port 8081
+</code></pre>
+<pre><code class="language-bash">python3 -m backend worker --db /tmp/rainlane-practicum.db --delay 2 --lease 10
+</code></pre>
+<p>打开 <code>http://127.0.0.1:8081/workbench/</code>。在工作室 A 确认分镜并生成，观察额度预留和队列状态，播放真实 MP4 数据。媒体是事先制作的固定样片。切换工作室 B，验证 B 不共享 A 的任务与额度。刷新页面，回到已选择的工作室并查询之前的任务。如果网络提交结果未知，工作台保留幂等键供原意图重试。完整 API 手工路线见<a href="02-http-contract.html">第 2 周</a>。</p>
+<h2>实验入口</h2>
+<table>
+<thead>
+<tr>
+<th>跟做目标</th>
+<th>工程入口</th>
+<th>讲义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立 GitHub Pages 发布</td>
+<td>web/</td>
+<td><a href="01-local-to-web.html">第 1 周</a></td>
+</tr>
+<tr>
+<td>HTTP 契约、额度、租户边界</td>
+<td>backend、workbench</td>
+<td><a href="02-http-contract.html">第 2 周</a></td>
+</tr>
+<tr>
+<td>任务持久化、租约和失效恢复</td>
+<td>backend/store.py</td>
+<td><a href="03-durable-jobs.html">第 3 周</a></td>
+</tr>
+<tr>
+<td>开环负载与并发实验</td>
+<td>experiments/load_probe.py</td>
+<td><a href="04-load.html">第 4 周</a></td>
+</tr>
+<tr>
+<td>模型分镜校验和工具授权</td>
+<td>backend/storyboard.py、backend/harness.py</td>
+<td><a href="05-models.html">第 5 周</a> · <a href="06-harness.html">第 6 周</a></td>
+</tr>
+<tr>
+<td>供应商状态适配与媒体边界</td>
+<td>backend/vendor_contract.py，固定媒体样片</td>
+<td><a href="07-video.html">第 7 周</a> · <a href="08-isolation.html">第 8 周</a></td>
+</tr>
+<tr>
+<td>成对评价</td>
+<td>独立 <a href="labs.html">配对评估实验包</a></td>
+<td><a href="09-evaluation.html">第 9 周</a></td>
+</tr>
+<tr>
+<td>回调后幂等入账与经营测算</td>
+<td>backend/payment.py、experiments/unit_economics.py</td>
+<td><a href="10-production.html">第 10 周</a></td>
+</tr>
+<tr>
+<td>ESP32 按键状态机宿主测试</td>
+<td>clients/esp32/</td>
+<td><a href="11-clients.html">第 11 周</a></td>
+</tr>
+<tr>
+<td>证据交接与答辩</td>
+<td>学员仓库</td>
+<td><a href="12-defense.html">第 12 周</a></td>
+</tr>
+</tbody>
+</table>
+<h2>运行测试与开始独立作业</h2>
+<pre><code class="language-bash">python3 -m unittest discover -s tests -v
+</code></pre>
+<p>随后按第 3 周在任务执行时终止自己刚启动的 Worker，等租约到期再开第二个进程，并观察同一个任务的第二次领取。退出时按 Ctrl+C 停止各自进程。另建一个干净数据库，在第 10 周重放支付测试，检查余额和账本。课堂假供应商、已验证支付对象的事务代码、ESP32 的宿主状态机分别有本地验证路径。学员须另在自己的测试账号完成真实模型、支付验签与测试商户、生产候选环境、硬件和移动端。每项验收应证实它声称的具体运行环境。</p>
+
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

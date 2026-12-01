@@ -21,6 +21,7 @@
         <nav aria-label="课程周次">
 <a href="00-syllabus.html">课程大纲</a>
 <a href="labs.html">实验包</a>
+<a href="practicum.html">实训工程</a>
 <a href="seminar.html">研讨与论文</a>
 <a href="capstone.html">毕业项目</a>
 <a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
@@ -53,6 +54,82 @@
 <p>三端各画一张状态图，任选一端做可运行实验。ESP32 可选择按键请求并显示一句 AI 文本；安卓或小程序可选择提交与预览分镜。必须记录一次恢复后的成功查询、一次账号切换，以及一次重复点击是否创建第二个任务。给另外两端写接口适配说明，区分模拟器、真机和发布计划的实际验证状态。</p>
 <h2>阅读</h2>
 <p><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html">ESP-IDF 入门</a> · <a href="https://developer.android.com/topic/architecture">Android 应用架构指南</a> · <a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html">微信小程序网络文档</a>。</p>
+<h2>实训手册 · 把同一个后端交给三个不同的客户端团队</h2>
+<p>本周将原大纲的硬件篇和安卓、小程序附加篇分别落到可验收的训练。ESP32 是桌面「灵感玩具」：按键后，由服务器给一条创意文字，再显示出来。安卓与小程序是轻量视频工作台：确认分镜、提交任务、查看状态和播放。三者共享用户、生成与预算规则。设备端没有直接的模型或供应商权限。</p>
+<h3>A. ESP32 · 从按键到真实服务器回复</h3>
+<ol>
+<li>确认手中的具体板卡型号、供电、引脚图、USB 数据线与驱动。先烧录厂商 hello_world，打开串口，看见启动和日志。不知道 GPIO 编号时先查板卡说明，不猜。只用板上已有按钮和显示器，或购买明确兼容套件。ESP32 家族的引脚与无线能力因具体芯片和板子而异。</li>
+<li>让串口打印原始按键电平，长按一次，快速按、松、按，记录变化。参考工程的 <code>clients/esp32/interaction.c</code> 用 35ms 稳定窗口防抖、请求中禁止重入、3 秒超时和代次丢弃迟到回复。先在电脑运行单元测试，再移进 ESP-IDF 应用。</li>
+<li>在 FreeRTOS 任务里以固定周期采集 GPIO，并用自己的单调时钟记录毫秒数。调用 <code>rainlane_sample</code> 返回 true 时，创建带 generation 的网络请求。想象按钮任务与网络任务两个角色，用队列传回成功或错误。状态只在一个 UI 任务修改。ISR 只通知，完成耗时工作交给任务。</li>
+<li>先连一台可控的局域网测试服务或预发布环境，用测试设备接收固定句子。电脑上的 127.0.0.1 只指向电脑自己，板子的 127.0.0.1 是板子。若使用本机网络转发或开发入口，限定允许设备和数据。</li>
+<li>将服务端固定句子替换为真实的灵感生成 POST。HTTP 客户端在后台任务执行，配置连接和整体请求上限。使用可验证的 HTTPS 证书，官方证书库是可选方式。测试凭据由设备注册取得，仅可请求本玩具的狭窄接口，不在固件中固化视频供应商 key 或生产账户通用 token。</li>
+<li>从串口切到小屏幕或灯光。建议 LCD/OLED 版本先给 ASCII 结果再加中文字体，记录内存和字体覆盖的代价。显示四态：待机、请求中、正常提示、失败提示。网络失败后下一次按键可重试，不能让同一用户意图一次重发多份。</li>
+</ol>
+<p>在参考工程根执行无需真机的状态机测试：</p>
+<pre><code class="language-bash">cc -std=c11 -Wall -Wextra -Werror \
+  clients/esp32/interaction.c clients/esp32/test_interaction.c \
+  -o /tmp/rainlane-button-check
+/tmp/rainlane-button-check
+</code></pre>
+<p>程序正常退出时测试通过。它覆盖抖动、保持按下、网络过程中重复触发、超时、过期响应，适合在 CI 中先跑。真板仍需测试 GPIO、网络、显示和实际时钟。准备真机交付时保留 <code>idf.py build</code> 与烧录日志，按板卡文档选择目标芯片和串口。报告假如 Wi-Fi 中断什么时候显示错误、何时可重试、用户电源恢复后是否会重放付费操作。 <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_http_client.html">ESP HTTP Client</a></p>
+<h3>B. 安卓 · 让正在运行的任务跨越页面和进程</h3>
+<ol>
+<li>在 Android Studio 新建项目，记录 SDK 与真实设备。第一阶段只做原生输入页、任务页、播放页，先给状态卡提供固定测试数据。写出数据流：UI → ViewModel → Repository → JobApi。只把已接受的服务任务 ID、状态过渡和本地操作键持久保留，身份通过你选择的正式认证机制维持。</li>
+<li>在模拟器中确认本机开发地址如何转发，真机使用可访问的预发布 HTTPS 服务。Android 模拟器的地址配置与实机不同，按官方环境使用。先用 curl 验证任务 API，然后用模拟器网络工具查看实际 URL 和状态。不要为调通临时服务关闭生产环境证书校验。</li>
+<li>退出页面时取消 UI 的旧轮询。返回时订阅持久化的任务 ID，读取最新状态；网络未知的提交应保留原键。屏幕旋转、进程重建、账号变更三个场景必须分别测试。对需要跨进程继续的后台工作，使用系统提供的任务计划。进程中的定时器无法保证在系统回收后继续运行。 <a href="https://developer.android.com/develop/background-work/background-tasks/persistent">Android 官方后台工作</a></li>
+<li>测试接口账号在应用退出登录后是否立即停止查询。旧账户播放地址失效应要求获取新的授权，不要使用保存在 SharedPreferences 中的永久供应商 URL。交一段真机证据，说明系统返回前台到恢复查询经过多久，重复操作后提交了几次。</li>
+</ol>
+<h3>C. 微信小程序 · 在平台规则下复用任务契约</h3>
+<ol>
+<li>用开发者工具创建一个自己的小程序项目，先走本地数据的三个页面。把 <code>requestJob</code> 与 <code>readJob</code> 作为可替换服务接口，单独测试路径和失败逻辑。</li>
+<li>配置测试或正式环境的 HTTPS 请求域名和所需播放域；在开发工具预览及真机分别验证。某些本地调试设置不会在发布环境生效。最终以平台对账号和服务实际要求为准，不照抄别人的账号 ID、域名乃至审核结果。</li>
+<li>走服务端身份交换，用户标识由服务端从平台可信结果取得，不把前端传来的文字当作账号。页面 onShow 恢复状态，onHide 结束旧轮询。提交结果未知时保留幂等键，已受理时保留 job_id。点击二次耗费额度属于重新意图，应在面板明确展示。</li>
+<li>真机用网络断开、后台恢复、链接过期、B 账号访问 A 的历史 ID、双击生成五项测试。业务失败时给诊断 ID 和可重试条件。发布前保存真机型号、平台版本、环境、实际账号能力及审核材料。 <a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html">微信小程序网络文档</a></li>
+</ol>
+<h3>D. 三端联合验收</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>ESP32</th>
+<th>Android</th>
+<th>小程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按下或提交</td>
+<td>只产生一个请求</td>
+<td>一次逻辑单</td>
+<td>一次逻辑单</td>
+</tr>
+<tr>
+<td>响应未知</td>
+<td>显示超时，迟到结果忽略</td>
+<td>保留原键恢复</td>
+<td>保留原键恢复</td>
+</tr>
+<tr>
+<td>再次打开</td>
+<td>安全回到待机</td>
+<td>按用户恢复任务</td>
+<td>onShow 恢复</td>
+</tr>
+<tr>
+<td>用户切换</td>
+<td>原设备凭据可撤销</td>
+<td>清除旧账号数据</td>
+<td>清除旧账号数据</td>
+</tr>
+<tr>
+<td>证明权限</td>
+<td>服务端测试凭据狭窄</td>
+<td>跨账户 API 被拒</td>
+<td>跨账户 API 被拒</td>
+</tr>
+</tbody>
+</table>
+<p>本课保底选择一个端做真实运行，毕业扩展可完成三个。端侧验收要区分桌面状态机测试、模拟器、实机与公开发布。不要用其中一项去背书另一项。答辩要求你在设备离线时展示哪些操作失败，联网后说清哪个状态依据服务端，哪个只表示本地交互。</p>
 <nav class="week-links" aria-label="相邻课程"><a href="10-production.html">上一周</a><a href="12-defense.html">下一周</a></nav>
     </main>
   </div>

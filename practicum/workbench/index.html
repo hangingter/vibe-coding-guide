@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雨巷片场 · 本地实训工作台</title>
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./workbench.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>雨巷片场</h1><p>本地实训工作台 · 使用练习额度和固定样片</p></header>
+    <label>测试工作室
+      <select id="studio"><option value="a">工作室 A</option><option value="b">工作室 B</option></select>
+    </label>
+    <p id="account" role="status"></p>
+    <form id="create-job">
+      <label>画面主体 <input name="subject" maxlength="120" required value="雨中漂流的纸船"></label>
+      <label>镜头 <select name="camera"><option value="tracking">低机位跟拍</option><option value="wide">远景</option><option value="close">特写</option></select></label>
+      <label>时长 <select name="seconds"><option>3</option><option selected>5</option><option>8</option></select></label>
+      <button id="review" type="submit">查看生成明细</button>
+    </form>
+    <section id="approval" hidden aria-labelledby="approval-title">
+      <h2 id="approval-title">确认本次生成</h2>
+      <p id="quote"></p>
+      <button id="submit" type="button">确认并提交</button>
+    </section>
+    <section aria-labelledby="task-title">
+      <h2 id="task-title">当前任务</h2>
+      <p id="task" role="status">暂无任务。</p>
+      <button id="refresh" type="button" hidden>重新查询</button>
+      <video id="preview" controls playsinline hidden width="220"></video>
+    </section>
+  </main>
+</body>
+</html>

@@ -82,6 +82,20 @@ def build_labs():
             archive.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED)
 
 
+def build_practicum():
+    source_dir = ROOT / "practicum"
+    allowed = {".py", ".md", ".html", ".css", ".js", ".c", ".h", ".mp4", ".csv"}
+    with ZipFile(COURSE / "rainlane-practicum.zip", "w") as archive:
+        for source in sorted(source_dir.rglob("*")):
+            if not source.is_file() or source.is_symlink():
+                continue
+            if source.suffix not in allowed and source.name != ".nojekyll":
+                continue
+            entry = ZipInfo(source.relative_to(source_dir.parent).as_posix())
+            entry.external_attr = 0o644 << 16
+            archive.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED)
+
+
 def main():
     weeks = sorted(source for source in COURSE.glob("*.md")
                    if re.match(r"(0[1-9]|1[0-2])-", source.name))
@@ -89,10 +103,12 @@ def main():
         raise ValueError(f"expected 12 weeks, found {len(weeks)}")
     resources = [(COURSE / name, label) for name, label in (
         ("00-syllabus.md", "课程大纲"), ("labs.md", "实验包"),
-        ("seminar.md", "研讨与论文"), ("capstone.md", "毕业项目"))]
+        ("practicum.md", "实训工程"), ("seminar.md", "研讨与论文"),
+        ("capstone.md", "毕业项目"))]
     for source in [*weeks, *(page for page, _ in resources)]:
         write_page(source, weeks, resources)
     build_labs()
+    build_practicum()
 
 
 if __name__ == "__main__":

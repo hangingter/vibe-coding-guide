@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雨巷片场 · 分镜工作台</title>
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header><p>雨巷片场</p><h1>分镜工作台</h1><p>为一段竖屏视频整理画面和镜头。</p></header>
+    <form id="shot-form">
+      <label>画面主体 <input name="subject" maxlength="120" required placeholder="雨中漂流的纸船"></label>
+      <label>镜头 <select name="camera"><option value="tracking">低机位跟拍</option><option value="wide">远景</option><option value="close">特写</option></select></label>
+      <label>时长 <select name="seconds"><option>3</option><option selected>5</option><option>8</option></select></label>
+      <button type="submit">整理分镜</button>
+    </form>
+    <output id="shot-result" role="status">请先输入画面主体。</output>
+    <p><a href="./guide.html">打开本课验收页</a></p>
+  </main>
+</body>
+</html>

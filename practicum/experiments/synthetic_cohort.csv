@@ -1,0 +1,4 @@
+buyer,currency,received,refunded,payment_fees,vendor,storage,support,delivered
+a,USD,1200,0,50,420,15,80,8
+b,USD,1200,0,50,580,20,70,9
+c,USD,1200,1200,50,390,10,150,0
