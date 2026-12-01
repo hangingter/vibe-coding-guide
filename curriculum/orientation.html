@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>漫画预科 · 看懂一份软件从想法到交付 · Vibe Coding</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">跳到讲义正文</a>
+  <header class="bar"><div class="wrap header-inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> Vibe Coding <span class="brand-note">从零开始</span></a>
+    <nav aria-label="主导航"><a href="00-syllabus.html">课程大纲</a><a href="labs.html">实验包</a><a class="repo" href="capstone.html">毕业项目</a></nav>
+  </div></header>
+  <div class="wrap curriculum-layout">
+    <aside class="course-sidebar">
+      <details open>
+        <summary>全部课程与资料</summary>
+        <nav aria-label="课程周次">
+<a href="00-syllabus.html">课程大纲</a>
+<a href="orientation.html" aria-current="page">漫画预科</a>
+<a href="labs.html">实验包</a>
+<a href="practicum.html">实训工程</a>
+<a href="seminar.html">研讨与论文</a>
+<a href="capstone.html">毕业项目</a>
+<a href="01-local-to-web.html">第 01 周 · 从自己的电脑到第一位用户</a>
+<a href="02-http-contract.html">第 02 周 · HTTP 契约与系统边界</a>
+<a href="03-durable-jobs.html">第 03 周 · 异步任务、事务和重放</a>
+<a href="04-load.html">第 04 周 · 并发、背压和容量</a>
+<a href="05-models.html">第 05 周 · 从创意文本到可评估的分镜</a>
+<a href="06-harness.html">第 06 周 · 工具调用、MCP 与 Agent Harness</a>
+<a href="07-video.html">第 07 周 · 视频生成任务与供应商适配</a>
+<a href="08-isolation.html">第 08 周 · 身份、工具边界与隔离</a>
+<a href="09-evaluation.html">第 09 周 · 视频评估与实证</a>
+<a href="10-production.html">第 10 周 · 从运行到生产</a>
+<a href="11-clients.html">第 11 周 · ESP32、安卓与微信小程序</a>
+<a href="12-defense.html">第 12 周 · 复现、答辩与技术写作</a>
+        </nav>
+      </details>
+    </aside>
+    <main class="course-article" id="main">
+      <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
+      <h1>漫画预科 · 看懂一份软件从想法到交付</h1>
+
+      <p>这节先不写代码。你要学会在一个真实项目里找对人、工具和工作位置。开课时老师会交给你一个情境：客户想要一条雨后纸船视频，前端说本地已经改好，客户却还打不开。你要能问出下一条定位问题，而不用先明白框架、数据结构和模型内部实现。</p>
+<div class="comic-grid" aria-label="一个分镜网页怎样从想法走到上线">
+  <figure class="comic"><div class="comic-art panel-1" aria-hidden="true"></div><figcaption><strong>第一格 · 把需求交给 Codex</strong><p>画一张草图，写你希望用户能完成哪件事。编码 Agent 可以在你打开的工作区读、改、测试文件。你用验收决定它有没有做对。</p></figcaption></figure>
+  <figure class="comic"><div class="comic-art panel-2" aria-hidden="true"></div><figcaption><strong>第二格 · 回到独立项目文件夹</strong><p>素材、网页和说明都有自己的位置。桌上有多个项目时，先确认打开的文件夹。打开谁的文件，就是在谁的项目里工作。</p></figcaption></figure>
+  <figure class="comic"><div class="comic-art panel-3" aria-hidden="true"></div><figcaption><strong>第三格 · Git 记版本，GitHub 可协作</strong><p>同一文件有多次有记录的变化。团队能复查分镜是在哪次更新改的，确定接受的版本，把下一次修改交给另一人。</p></figcaption></figure>
+  <figure class="comic"><div class="comic-art panel-4" aria-hidden="true"></div><figcaption><strong>第四格 · 浏览器看结果，托管提供公开地址</strong><p>你可以先在自己电脑试映，再把已验证的版本交给托管服务。朋友手机中打开的应是那个正式发布的版本。</p></figcaption></figure>
+</div>
+
+<h2 id="第一站-让-ai-听懂你要的事">第一站 · 让 AI 听懂你要的事</h2>
+<p>把“做一个视频 Agent”读给同伴。他会发现这句话没有告诉他要从哪里开始，也没有告诉他客户点击之后能做什么。先把它改为一个小的可验证任务：“输入画面主体，选镜头和时长，看见一张分镜卡。”写出一个例子，纸船、低机位、5 秒。再写出一个反例，主体为空时不能生成。这样的文字能交给 Codex，请它先复述、列需要改的地方和验收，然后你才批准开发。课程会一直用同样方法把大任务拆小。在付费动作前，把费用、用户批准与拒绝写进工单。</p>
+<p><strong>角色扮演。</strong> A 做创作者，B 做编码助手。A 提到需要一个做视频的网页，B 只能提五个问题。问题至少覆盖受众、输入、结果、操作和失败。读完后两人交换角色，让同一需求能自然问出“谁会用”“哪里可验证”“哪些变化这次暂不做”。</p>
+<h2 id="第二站-认清工作区文件和进程">第二站 · 认清工作区、文件和进程</h2>
+<p>同一台电脑可以同时放简历站、客户项目和课程项目。课程使用一个独立文件夹。工作区文件是你当前编辑的稿，Git 仓库是有记录的稿与可核对的历史。在文档编辑器开着 <code>雨巷片场</code> 不等于代码助手也打开了它。业务上误改别的客户项目往往不是代码不会写，而是在错误位置运行。每天第一件事是确认当前目录和它的项目名称，问 Codex “你读的是哪份工作区和哪种文件”。不要告诉它访问含别的客户资料的目录来“补全项目”。</p>
+<p>一个进程可理解为正在运行的程序。关掉终端里的本地服务，文件仍在；浏览器不再能请求到新响应。将“程序没开”与“文件没有”区分开，两者看起来都像打不开，但接手人会采用不同办法。本课不要求运行命令，你可以先在电脑上找到至少一个项目与它的预览位置。下一周再真正起服务。</p>
+<p><strong>桌面练习。</strong> 把一份纸面待办、一张草图与一张验收表分给三个角色。让其中一人临时拿走程序员的电脑，但保留其他说明。评审者是否知道项目放在哪、哪个是要发布的版本？如果不知道，你应该给 README 增加什么。工作区、版本历史和实际进程不在同一个位置是正常的，需要用可辨认的名字避免误读。</p>
+<h2 id="第三站-版本记录不等于已经上线">第三站 · 版本记录不等于已经上线</h2>
+<p>把一条改动看成三份记录：自己的草稿，有固定版本号的提交，托管服务已经发布的那个版本。一个组员可以在自己机器改好标题，但未提交给他人；也可以已经提交到 GitHub，发布工作流失败；还可以部署成功，客户看到旧缓存。解决时先问“你看到哪个版本的证据”，而不是喊他刷新。Git 的作用像一个有历史的存档。GitHub 提供线上协作、讨论与自动检查。GitHub Pages 将已选版本的静态文件对外提供。后续真实视频 Agent 还需要 API、Worker、存储、模型服务与支付，这些会由其它实际设施承担。</p>
+<p><strong>模拟协作。</strong> 三人分别扮演修改者、审查者、发布者。修改者提出一张新分镜卡，审查者拿到写明预期的测试条件，发布者仅接受通过验收的订稿，最后由“客户”从另一台设备读取项目。不使用电脑也能发现需要一个独立的版本证据。讨论如何让发布者知道待发页面没有客户密钥和新成本。如果发布反馈不同步，下一站会学习用实际请求来验证，而不是互相转发“我这里可以”的截图。</p>
+<h2 id="第四站-本地服务公共地址和后台任务">第四站 · 本地服务、公共地址和后台任务</h2>
+<p>把本地浏览器想成在你桌上试映。地址中的 localhost 只能指向正在打开它的设备。手机点开你的本地链接，不会自动访问你的电脑。正式地址由托管提供。基础网页可以直接发布内容；用户点击要求生成视频时，真正执行可能在别处运行，等待较久。前端收到接单编号后让用户继续浏览，后台完成后再通知，这就是这门课异步架构的实际起点。</p>
+<p>用四张角色卡记高层分工：浏览器呈现与收集，API 检查身份和参数，Worker 执行长任务，数据库记状态和账。还没到代码阶段就先说明一个事实：界面说“提交成功”只表示系统已经接受，没有证明视频能播放。第 3 周还会加入断电恢复与重复付费的测试。请同学用一句话告知客户“目前出了什么结果，下一次去哪里看”，不要经常用“后台在跑”含糊结束。</p>
+<h2 id="预科诊断-能决定下一步问谁">预科诊断 · 能决定下一步问谁</h2>
+<div class="course-table"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先问的对象</th>
+<th>应获得的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新标题只在一个人的电脑上可见</td>
+<td>研发与版本库</td>
+<td>改动是否提交，远端是哪版</td>
+</tr>
+<tr>
+<td>仓库有改动，链接仍旧</td>
+<td>发布与客户端</td>
+<td>部署是否成功，访问的站点和缓存</td>
+</tr>
+<tr>
+<td>按生成后显示排队</td>
+<td>API 与任务</td>
+<td>用户收到哪个任务编号</td>
+</tr>
+<tr>
+<td>客户称有扣款无余额</td>
+<td>订单与账</td>
+<td>是否实际支付、业务处理状态</td>
+</tr>
+<tr>
+<td>另一个账号问你如何看客户视频</td>
+<td>身份与媒体</td>
+<td>用户有无授权，不能靠分享私有地址</td>
+</tr>
+</tbody>
+</table></div>
+<p>入学门槛不是背这些名词。请合上讲义，画出你自己的发布路径，找出两个可能断点，说明各去哪里查。通过后进入<a href="01-local-to-web.html">第 1 周</a>，把纸面的角色和证据变成真实工作区、浏览器和上线记录。</p>
+
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Vibe Coding 从零开始 · Gavin Cao</span><a href="../#course">返回课程首页</a></footer>
+</body>
+</html>

@@ -154,3 +154,11 @@ progress { width: 136px; height: 9px; accent-color: #648529; }
   .curriculum-layout { display: flex; flex-direction: column-reverse; align-items: stretch; }
   .course-sidebar { position: static; max-height: none; }
 }
+
+.chapter-contents { border: 1px solid var(--line); border-radius: 9px; background: #fff; padding: 10px 14px; margin-block: 0 22px; }
+.chapter-contents summary { cursor: pointer; font-weight: 750; }
+.chapter-contents nav { display: block; }
+.chapter-contents ul { padding-inline-start: 1.25rem; }
+.chapter-contents .toc > ul { margin-bottom: 0; }
+.course-table { max-width: 100%; overflow-x: auto; }
+.course-article h2, .course-article h3 { scroll-margin-top: 18px; }

@@ -20,6 +20,7 @@
         <summary>全部课程与资料</summary>
         <nav aria-label="课程周次">
 <a href="00-syllabus.html">课程大纲</a>
+<a href="orientation.html">漫画预科</a>
 <a href="labs.html">实验包</a>
 <a href="practicum.html" aria-current="page">实训工程</a>
 <a href="seminar.html">研讨与论文</a>
@@ -42,17 +43,18 @@
     <main class="course-article" id="main">
       <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
       <h1>实训工程 · 雨巷片场</h1>
+
       <p><a href="rainlane-practicum.zip">下载雨巷片场参考工程</a> · <a href="../practicum/web/index.html">打开第 1 周静态分镜工作台</a></p>
 <p>用独立仓库完成同一个视频 Agent 的训练。参考工程的关键链路可以在本地独立复跑。它将用户界面、契约、任务状态、资金动作、生成服务的行为和责任联系起来。每个周次的实训手册说明学员下一步如何把已经观察到的行为升级到真实环境。</p>
-<h2>十分钟建立一次真实 HTTP、队列与媒体证据</h2>
+<h2 id="十分钟建立一次真实-http队列与媒体证据">十分钟建立一次真实 HTTP、队列与媒体证据</h2>
 <p>要求 Python 3.9+ 和 SQLite 3.35+。解压后在同一项目目录分别打开两个终端：</p>
 <pre><code class="language-bash">python3 -m backend serve --db /tmp/rainlane-practicum.db --port 8081
 </code></pre>
 <pre><code class="language-bash">python3 -m backend worker --db /tmp/rainlane-practicum.db --delay 2 --lease 10
 </code></pre>
 <p>打开 <code>http://127.0.0.1:8081/workbench/</code>。在工作室 A 确认分镜并生成，观察额度预留和队列状态，播放真实 MP4 数据。媒体是事先制作的固定样片。切换工作室 B，验证 B 不共享 A 的任务与额度。刷新页面，回到已选择的工作室并查询之前的任务。如果网络提交结果未知，工作台保留幂等键供原意图重试。完整 API 手工路线见<a href="02-http-contract.html">第 2 周</a>。</p>
-<h2>实验入口</h2>
-<table>
+<h2 id="实验入口">实验入口</h2>
+<div class="course-table"><table>
 <thead>
 <tr>
 <th>跟做目标</th>
@@ -83,7 +85,7 @@
 </tr>
 <tr>
 <td>模型分镜校验和工具授权</td>
-<td>backend/storyboard.py、backend/harness.py</td>
+<td>backend/storyboard.py、backend/harness.py、experiments/llm_storyboard.py、experiments/chatbot.py</td>
 <td><a href="05-models.html">第 5 周</a> · <a href="06-harness.html">第 6 周</a></td>
 </tr>
 <tr>
@@ -93,7 +95,7 @@
 </tr>
 <tr>
 <td>成对评价</td>
-<td>独立 <a href="labs.html">配对评估实验包</a></td>
+<td>experiments/video_trial.py 与<a href="labs.html">配对评估实验包</a></td>
 <td><a href="09-evaluation.html">第 9 周</a></td>
 </tr>
 <tr>
@@ -112,8 +114,8 @@
 <td><a href="12-defense.html">第 12 周</a></td>
 </tr>
 </tbody>
-</table>
-<h2>运行测试与开始独立作业</h2>
+</table></div>
+<h2 id="运行测试与开始独立作业">运行测试与开始独立作业</h2>
 <pre><code class="language-bash">python3 -m unittest discover -s tests -v
 </code></pre>
 <p>随后按第 3 周在任务执行时终止自己刚启动的 Worker，等租约到期再开第二个进程，并观察同一个任务的第二次领取。退出时按 Ctrl+C 停止各自进程。另建一个干净数据库，在第 10 周重放支付测试，检查余额和账本。课堂假供应商、已验证支付对象的事务代码、ESP32 的宿主状态机分别有本地验证路径。学员须另在自己的测试账号完成真实模型、支付验签与测试商户、生产候选环境、硬件和移动端。每项验收应证实它声称的具体运行环境。</p>

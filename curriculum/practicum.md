@@ -26,9 +26,9 @@ python3 -m backend worker --db /tmp/rainlane-practicum.db --delay 2 --lease 10
 | HTTP 契约、额度、租户边界 | backend、workbench | [第 2 周](02-http-contract.html) |
 | 任务持久化、租约和失效恢复 | backend/store.py | [第 3 周](03-durable-jobs.html) |
 | 开环负载与并发实验 | experiments/load_probe.py | [第 4 周](04-load.html) |
-| 模型分镜校验和工具授权 | backend/storyboard.py、backend/harness.py | [第 5 周](05-models.html) · [第 6 周](06-harness.html) |
+| 模型分镜校验和工具授权 | backend/storyboard.py、backend/harness.py、experiments/llm_storyboard.py、experiments/chatbot.py | [第 5 周](05-models.html) · [第 6 周](06-harness.html) |
 | 供应商状态适配与媒体边界 | backend/vendor_contract.py，固定媒体样片 | [第 7 周](07-video.html) · [第 8 周](08-isolation.html) |
-| 成对评价 | 独立 [配对评估实验包](labs.html) | [第 9 周](09-evaluation.html) |
+| 成对评价 | experiments/video_trial.py 与[配对评估实验包](labs.html) | [第 9 周](09-evaluation.html) |
 | 回调后幂等入账与经营测算 | backend/payment.py、experiments/unit_economics.py | [第 10 周](10-production.html) |
 | ESP32 按键状态机宿主测试 | clients/esp32/ | [第 11 周](11-clients.html) |
 | 证据交接与答辩 | 学员仓库 | [第 12 周](12-defense.html) |

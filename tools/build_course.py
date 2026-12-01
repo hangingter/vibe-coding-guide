@@ -5,6 +5,7 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import markdown
+from markdown.extensions.toc import slugify_unicode
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSE = ROOT / "curriculum"
@@ -31,7 +32,17 @@ def write_page(source, weeks, resources):
         following = link(weeks[index + 1], "下一周", source) if index + 1 < len(weeks) else link(resources[-1][0], "毕业项目", source)
         before_after = f'<nav class="week-links" aria-label="相邻课程">{previous}{following}</nav>'
 
-    content = markdown.markdown(body, extensions=["fenced_code", "tables"])
+    renderer = markdown.Markdown(
+        extensions=["fenced_code", "tables", "toc"],
+        extension_configs={"toc": {"slugify": slugify_unicode, "toc_depth": "2-3"}},
+    )
+    content = renderer.convert(body)
+    content = content.replace("<table>", '<div class="course-table"><table>')
+    content = content.replace("</table>", "</table></div>")
+    chapter_contents = ""
+    if source in weeks:
+        chapter_contents = (f'<details class="chapter-contents"><summary>本课目录</summary>'
+                            f'<nav aria-label="本课章节">{renderer.toc}</nav></details>')
     (source.with_suffix(".html")).write_text(f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -61,6 +72,7 @@ def write_page(source, weeks, resources):
     <main class="course-article" id="main">
       <p class="eyebrow"><span></span> 视频 Agent 系统工程</p>
       <h1>{escape(title)}</h1>
+{chapter_contents}
       {content}
 {before_after}
     </main>
@@ -102,7 +114,7 @@ def main():
     if len(weeks) != 12:
         raise ValueError(f"expected 12 weeks, found {len(weeks)}")
     resources = [(COURSE / name, label) for name, label in (
-        ("00-syllabus.md", "课程大纲"), ("labs.md", "实验包"),
+        ("00-syllabus.md", "课程大纲"), ("orientation.md", "漫画预科"), ("labs.md", "实验包"),
         ("practicum.md", "实训工程"), ("seminar.md", "研讨与论文"),
         ("capstone.md", "毕业项目"))]
     for source in [*weeks, *(page for page, _ in resources)]:
