@@ -1,0 +1,9 @@
+prompt,arm,outcome,charge_minor,elapsed_seconds,score
+paper-boat,direct,usable,45,22,4
+paper-boat,storyboard,usable,50,24,6
+tea-close,direct,unusable,45,21,2
+tea-close,storyboard,usable,50,23,5
+street-pan,direct,usable,45,22,5
+street-pan,storyboard,failed,49,79,
+leaf-fall,direct,usable,45,19,5
+leaf-fall,storyboard,unusable,50,35,3
